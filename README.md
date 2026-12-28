@@ -14,8 +14,16 @@ The two algorithms form a reversible pair (Eq.(2) in the paper): given the same
 
 ## Installation
 
+For development (editable install):
+
 ```bash
 pip install -e .
+```
+
+For a regular install (without editing):
+
+```bash
+pip install .
 ```
 
 `jieba` is a required dependency. Model backends are optional:
