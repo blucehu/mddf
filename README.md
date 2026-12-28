@@ -30,7 +30,7 @@ pip install -e ".[dev]"    # pytest
 
 | Variable | Purpose |
 |---|---|
-| `MDDF_LTP_MODEL` | LTP model directory (read by `gen_tree` / `gen_tree_for_split`) |
+| `DEFAULT_LTP_HOME` | LTP model directory (read by `gen_tree` / `gen_tree_for_split`) |
 | `MDDF_HANLP_HOME` | HanLP model directory (read by `mdfa_classical`) |
 
 Calling a backend without configuration raises `ValueError`.
