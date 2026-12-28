@@ -1,6 +1,6 @@
 # mddf
 
-**M**ulti-**g**ranularity **D**ependency-tree **F**ramework
+**M**ulti-granularity **D**ependency-tree **D**ecomposition/**F**usion Framework
 
 Bidirectional multi-granularity dependency tree conversion for Chinese.
 Converts between character-level (fine-grained) and word-level (coarse-grained)
