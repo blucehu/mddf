@@ -144,3 +144,26 @@ def test_mdda_decompose_no_infinite_loop():
         assert result["word"] == ["AB"]
     finally:
         mdda_mod.find_compose = original
+
+def test_mdda_decompose_force_true_single_char():
+    """force=True 时无候选拆分的词被拆成单字。"""
+    import mddf.mdda as mdda_mod
+
+    original = mdda_mod.find_compose
+
+    def fake_find_compose(text, candidates=None, force=False):
+        # 模拟无候选：force=True 拆单字，force=False 不拆
+        if force:
+            return list(text)
+        return [text]
+
+    mdda_mod.find_compose = fake_find_compose
+    try:
+        tree = {"word": ["AB"], "head": [0], "label": ["HED"]}
+        result = mdda_decompose(tree, tree_generator=_mock_generator, force=True)
+        assert result["word"] == ["A", "B"]
+        # force=False 时保留原词
+        result2 = mdda_decompose(tree, tree_generator=_mock_generator, force=False)
+        assert result2["word"] == ["AB"]
+    finally:
+        mdda_mod.find_compose = original

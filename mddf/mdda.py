@@ -89,7 +89,7 @@ def find_compose(text, candidates=None, force=False):
     return [text]
 
 
-def mdda_decompose(coarse_tree, tree_generator, max_depth=5):
+def mdda_decompose(coarse_tree, tree_generator, max_depth=10, force=False):
     """
     MDDA main loop: iteratively split compound words in a coarse-grained
     dependency tree.
@@ -100,7 +100,11 @@ def mdda_decompose(coarse_tree, tree_generator, max_depth=5):
             tree_generator(word_split) -> dict, used to generate the dependency
             subtree of the split subwords (injected by a backend such as
             LTP/HanLP)
-        max_depth: maximum number of split iterations
+        max_depth: maximum number of split iterations (default 10; use a larger
+            value for long sentences or None for unlimited)
+        force: passed to find_compose; when True, words that cannot be split by
+            candidates or boundary completion are force-split into single
+            characters (default False)
 
     Returns:
         dict {'word', 'head', 'label'}, fine-grained tree
@@ -119,7 +123,7 @@ def mdda_decompose(coarse_tree, tree_generator, max_depth=5):
             if len(word) <= 1:
                 continue
 
-            word_split = find_compose(word, force=True)
+            word_split = find_compose(word, force=force)
             if len(word_split) <= 1:
                 continue
 
