@@ -115,7 +115,7 @@ from mddf.data_structures import (
 ```python
 from mddf.visual import print_tree, print_text_tree, validate_tree
 
-tree = {"word": ["我", "爱"], "head": [2, 0], "label": ["SBV", "HED"]}
+tree = {"word": ["我", "爱", "你"], "head": [2, 0, 2], "label": ["SBV", "HED", "VOB"]}
 print_tree(tree)
 validate_tree(tree["word"], tree["head"])
 ```
