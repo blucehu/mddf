@@ -38,7 +38,7 @@ pip install -e ".[dev]"    # pytest
 
 | Variable | Purpose |
 |---|---|
-| `DEFAULT_LTP_HOME` | LTP model directory (read by `gen_tree` / `gen_tree_for_split`) |
+| `MDDF_LTP_HOME` | LTP model directory (read by `gen_tree` / `gen_tree_for_split`) |
 | `MDDF_HANLP_HOME` | HanLP model directory (read by `mdfa_classical`) |
 
 Calling a backend without configuration raises `ValueError`.
@@ -67,9 +67,14 @@ d = merge_tree_dict(words_fine, words_coarse, heads, labels)
 
 ```python
 from mddf.mdda import mdda_decompose
-from mddf.backends.ltp_backend import gen_tree, gen_tree_for_split
+from mddf.backends.ltp_backend import gen_tree_for_split
 
-coarse_tree = gen_tree("国有企业工资决定机制改革")
+coarse_tree = {
+    "word": ["国有企业", "工资", "决定", "机制改革"],
+    "head": [2, 3, 4, 0],
+    "label": ["ATT", "ATT", "ATT", "HED"],
+}
+# or: coarse_tree = gen_tree("国有企业工资决定机制改革")
 fine_tree = mdda_decompose(coarse_tree, tree_generator=gen_tree_for_split)
 ```
 
