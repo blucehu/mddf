@@ -82,6 +82,11 @@ fine_tree = mdda_decompose(coarse_tree, tree_generator=gen_tree_for_split)
 callback (`tree_generator(word_split) -> dict`) injected by the caller
 (e.g. `gen_tree_for_split`); the algorithm package does not import LTP directly.
 
+By default, `mdda_decompose` only splits a word when a candidate or
+boundary-completed split exists (`force=False`); pass `force=True` to
+force-split remaining words into single characters (character-oriented
+analysis).
+
 `find_compose(text, candidates=None, force=False)` can be used standalone:
 
 ```python
