@@ -149,5 +149,6 @@ pytest mddf/tests
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Documentation
+The seven corpora are not redistributed due to copyright. The package's tests and examples do not require them; to reproduce the corpus-level results, obtain the corpora separately and set MDDF_CORPUS_DIR.
 
 Additional documentation is available in [`docs/`](docs/).
